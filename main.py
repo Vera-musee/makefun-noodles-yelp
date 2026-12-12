@@ -1,25 +1,21 @@
-"""Your Instant Noodles' One-Line Yelp Review of Your Life Choices.
-
-Writes the review to <output_dir>/entry.txt. Standard library only,
-no network, no randomness, fully deterministic.
-"""
-
+"""Your Instant Noodles' One-Line Yelp Review of Your Life Choices."""
 import os
 from pathlib import Path
 
 LINE = (
     "1 star: ate me at 2am over the sink, no egg, no shame — "
-    "sir, I'm not dinner, I'm a cry for help with seasoning."
+    "sir, I'm not dinner, I'm a cry for help "
+    "with seasoning."
 )
 
 
 def main() -> None:
-    stripped = LINE.strip()
-    if not stripped or len(stripped) > 140 or "\n" in stripped:
-        raise ValueError("line must be one line of 1-140 characters")
-    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    if not LINE.strip() or len(LINE) > 140 or "\n" in LINE or "  " in LINE:
+        raise ValueError("line must be one clean line of 1-140 characters")
+    out = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
