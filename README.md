@@ -4,18 +4,8 @@
 
 # Your Instant Noodles' One-Line Yelp Review of Your Life Choices
 
-> 1 star: ate me at 2am over the sink, no egg, no shame — sir, I'm not dinner, I'm a cry for help with seasoning.
+1 star: ate me at 2am over the sink, no egg, no shame — sir, I'm not dinner, I'm a cry for help with seasoning.
 
-## Run
+Run: `OUTPUT_DIR=/tmp/out python3 main.py`
 
-```sh
-python3 main.py
-```
-
-This writes the line to `/output/entry.txt`. Set `OUTPUT_DIR` to write it elsewhere, for example:
-
-```sh
-OUTPUT_DIR=/tmp/noodles-yelp-out python3 main.py
-```
-
-Verified: 111 characters, one line, sha256 of `entry.txt` is `ddc1225ba6aae046768cc8a9971d99d4cd4c73a402cf9844ab231c8edb7fb108`.
+111 characters · sha256 `ddc1225ba6aae046768cc8a9971d99d4cd4c73a402cf9844ab231c8edb7fb108`
